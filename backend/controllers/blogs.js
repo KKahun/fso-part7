@@ -55,13 +55,29 @@ blogsRouter.put('/:id', async (request, response) => {
 
   const blog = await Blog.findById(request.params.id)
 
-  blog.title = title || blog.title
-  blog.author = author || blog.author
-  blog.url = url || blog.url
-  blog.likes = likes || blog.likes
+  blog.title = title ?? blog.title
+  blog.author = author ?? blog.author
+  blog.url = url ?? blog.url
+  blog.likes = likes ?? blog.likes
 
   const updatedBlog = await blog.save()
   response.json(updatedBlog)
+})
+
+blogsRouter.post('/:id/comments', async (request, response) => {
+  const { comment } = request.body
+
+  const blog = await Blog.findById(request.params.id)
+
+  if (blog.comments) {
+    blog.comments = blog.comments.concat(comment)
+  } else {
+    blog.comments = [comment]
+  }
+
+  const savedBlog = await blog.save()
+
+  response.status(201).json(savedBlog)
 })
 
 module.exports = blogsRouter

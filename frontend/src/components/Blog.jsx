@@ -45,6 +45,10 @@ const Blog = ({ username }) => {
         </Button>
       )}
       {username === blog.user.username && deleteButton()}
+      <h3>comments</h3>
+      <ul>
+        {blog.comments.map(comment => <li key={comment}>{comment}</li>)}
+      </ul>
     </Paper>
   )
 }

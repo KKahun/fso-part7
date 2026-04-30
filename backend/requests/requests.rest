@@ -1,7 +1,15 @@
 GET http://localhost:3003/api/blogs
 
 ###
-GET http://localhost:3003/api/blogs/69f14b438681745d330db4e0
+GET http://localhost:3003/api/blogs/69f3b6336bd50b6a0bf5582d
+
+###
+POST http://localhost:3003/api/blogs/69f3b6336bd50b6a0bf5582d/comments
+Content-Type: application/json
+
+{
+  "comment": "asdfkjhgb"
+}
 
 ###
 POST http://localhost:3003/api/blogs

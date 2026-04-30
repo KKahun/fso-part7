@@ -11,31 +11,30 @@ import Togglable from './components/Togglable'
 import ErrorBoundary from './components/ErrorBoundary'
 
 import blogService from './services/blogs'
-import { useSetNotif } from './store'
+import { getUser, removeUser } from './services/persistentUser'
+import { useBlogActions, useUser, useSetUser } from './store'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
-  const [user, setUser] = useState(null)
+  const user = useUser()
+  const setUser = useSetUser()
+
+  const { initialize } = useBlogActions()
+
+  useEffect(() => {initialize()}, [initialize])
 
   useEffect(() => {
-    blogService.getAll().then((blogs) => {
-      setBlogs(blogs.toSorted((a, b) => b.likes - a.likes))
-    })
-  }, [])
-
-  useEffect(() => {
-    const loggedUserJSON = window.localStorage.getItem('loggedBlogAppUser')
+    const loggedUserJSON = getUser()
     if (loggedUserJSON) {
       const user = JSON.parse(loggedUserJSON)
       setUser(user)
       blogService.setToken(user.token)
     }
-  }, [])
-  const setNotif = useSetNotif()
+  }, [setUser])
 
   const handleLogout = () => {
     setUser(null)
-    window.localStorage.clear()
+    removeUser()
   }
 
   const style = { '&:hover': { bgcolor: 'rgba(255,255,255,0.3)' } }
@@ -66,46 +65,6 @@ const App = () => {
     return null
   }
 
-  const likeBlog = (id) => {
-    return async () => {
-      const blog = blogs.find((blog) => blog.id === id)
-      const newObj = { likes: blog.likes + 1 }
-      const updatedBlogs = blogs.map((blog) =>
-        blog.id === id ? { ...blog, ...newObj } : blog
-      )
-      blogService.update(id, newObj)
-      setBlogs(updatedBlogs.toSorted((a, b) => b.likes - a.likes))
-    }
-  }
-
-  const deleteBlog = async (id) => {
-    const blog = blogs.find((blog) => blog.id === id)
-    if (window.confirm(`Remove blog ${blog.title} by ${blog.author}`)) {
-      try {
-        await blogService.remove(id)
-        const updatedBlogs = blogs.filter((blog) => blog.id !== id)
-        setBlogs(updatedBlogs.toSorted((a, b) => b.likes - a.likes))
-      } catch (err) {
-        setNotif(err.message, 'error')
-      }
-    }
-  }
-
-  const handleAddBlog = async (blogObject) => {
-    try {
-      const savedBlog = await blogService.create(blogObject)
-
-      setNotif(
-        `a new blog ${savedBlog.title} by ${savedBlog.author} added`,
-        'success'
-      )
-
-      setBlogs(blogs.concat(savedBlog).toSorted((a, b) => b.likes - a.likes))
-    } catch (err) {
-      setNotif(err.message, 'error')
-    }
-  }
-
   return (
     <Router>
       <Container>
@@ -125,12 +84,7 @@ const App = () => {
             <Route
               path="/blogs/:id"
               element={
-                <Blog
-                  blogs={blogs}
-                  remove={deleteBlog}
-                  like={likeBlog}
-                  username={user && user.username}
-                />
+                <Blog username={user && user.username} />
               }
             />
             <Route
@@ -142,15 +96,12 @@ const App = () => {
             <Route
               path="/login"
               element={
-                <LoginForm
-                  user={user}
-                  setUser={setUser}
-                />
+                <LoginForm />
               }
             />
             <Route
               path="/create"
-              element={<AddBlogForm createBlog={handleAddBlog} />}
+              element={<AddBlogForm />}
             />
             <Route path="*" element={<h2>404 not found</h2>} />
           </Routes>

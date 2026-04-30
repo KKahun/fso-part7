@@ -17,7 +17,9 @@ const create = async (newObject) => {
 }
 
 const update = async (id, newObject) => {
+  console.log(newObject)
   const response = await axios.put(`${baseUrl}/${id}`, newObject)
+  console.log(response.data)
   return response.data
 }
 
@@ -35,4 +37,9 @@ const getAll = async () => {
   return response.data
 }
 
-export default { getAll, create, update, remove, setToken }
+const getOne = async (id) => {
+  const response = await axios.get(`${baseUrl}/${id}`)
+  return response.data
+}
+
+export default { getAll, getOne, create, update, remove, setToken }

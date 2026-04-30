@@ -1,25 +1,23 @@
-import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { TextField, Button } from '@mui/material'
+import { useBlogActions } from '../store'
+import { useField } from '../hooks'
 
-const AddBlogForm = ({ createBlog }) => {
-  const [title, setTitle] = useState('')
-  const [author, setAuthor] = useState('')
-  const [url, setUrl] = useState('')
+const AddBlogForm = () => {
+  const title = useField('title')
+  const author = useField('author')
+  const url = useField('url')
   const navigate = useNavigate()
+  const { create } = useBlogActions()
 
   const handleAddBlog = (event) => {
     event.preventDefault()
-    createBlog({
-      title,
-      author,
-      url,
+    create({
+      title: title.value,
+      author: author.value,
+      url: url.value,
       likes: 0,
     })
-
-    setTitle('')
-    setAuthor('')
-    setUrl('')
     navigate('/')
   }
   return (
@@ -27,25 +25,13 @@ const AddBlogForm = ({ createBlog }) => {
       <h2>create new</h2>
       <form onSubmit={handleAddBlog}>
         <div>
-          <TextField
-            label="title"
-            value={title}
-            onChange={({ target }) => setTitle(target.value)}
-          />
+          <TextField {...title} />
         </div>
         <div>
-          <TextField
-            label="author"
-            value={author}
-            onChange={({ target }) => setAuthor(target.value)}
-          />
+          <TextField {...author} />
         </div>
         <div>
-          <TextField
-            label="url"
-            value={url}
-            onChange={({ target }) => setUrl(target.value)}
-          />
+          <TextField {...url} />
         </div>
         <Button type="submit" variant="contained" style={{ marginTop: 10 }}>
           create

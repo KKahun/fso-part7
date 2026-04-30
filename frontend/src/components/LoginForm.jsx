@@ -1,14 +1,18 @@
-import { useState } from 'react'
 import loginService from '../services/login'
 import blogService from '../services/blogs'
+import { saveUser } from '../services/persistentUser'
 import { useNavigate } from 'react-router-dom'
 import { TextField, Button } from '@mui/material'
 
-import { useSetNotif } from '../store'
+import { useSetNotif, useUser, useSetUser } from '../store'
 
-const LoginForm = ({ user, setUser }) => {
-  const [username, setUsername] = useState('')
-  const [password, setPassword] = useState('')
+import { useField } from '../hooks'
+
+const LoginForm = () => {
+  const username = useField()
+  const password = useField()
+  const user = useUser()
+  const setUser = useSetUser()
   const setNotif = useSetNotif()
 
   const navigate = useNavigate()
@@ -17,13 +21,14 @@ const LoginForm = ({ user, setUser }) => {
     event.preventDefault()
 
     try {
-      const user = await loginService.login({ username, password })
+      const user = await loginService.login({
+        username: username.value,
+        password: password.value
+      })
 
-      window.localStorage.setItem('loggedBlogAppUser', JSON.stringify(user))
+      saveUser(user)
       blogService.setToken(user.token)
       setUser(user)
-      setUsername('')
-      setPassword('')
       navigate('/')
     } catch {
       setNotif('wrong username or password', 'error')
@@ -38,19 +43,10 @@ const LoginForm = ({ user, setUser }) => {
       <h2>log in to application</h2>
       <form onSubmit={handleLogin}>
         <div>
-          <TextField
-            label="username"
-            value={username}
-            onChange={({ target }) => setUsername(target.value)}
-          />
+          <TextField {...username} />
         </div>
         <div>
-          <TextField
-            type="password"
-            label="password"
-            value={password}
-            onChange={({ target }) => setPassword(target.value)}
-          />
+          <TextField {...password} type="password" />
         </div>
         <button type="submit">login</button>
       </form>

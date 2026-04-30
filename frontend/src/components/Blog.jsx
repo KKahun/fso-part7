@@ -1,9 +1,12 @@
 import { useParams } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom'
 import { Paper, Button } from '@mui/material'
+import { useBlogs, useBlogActions } from '../store'
 
-const Blog = ({ blogs, remove, like, username }) => {
+const Blog = ({ username }) => {
   const navigate = useNavigate()
+  const blogs = useBlogs()
+  const { remove, like } = useBlogActions()
 
   const id = useParams().id
   const blog = blogs.find((b) => b.id === id)
@@ -37,7 +40,7 @@ const Blog = ({ blogs, remove, like, username }) => {
       <br />
       {blog.likes} likes
       {username && (
-        <Button variant="outlined" onClick={like(id)} sx={{ p: 0.5 }}>
+        <Button variant="outlined" onClick={() => like(id)} sx={{ p: 0.5 }}>
           like
         </Button>
       )}

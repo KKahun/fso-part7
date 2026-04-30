@@ -8,14 +8,14 @@ import BlogList from './components/BlogList'
 import LoginForm from './components/LoginForm'
 import Notification from './components/Notification'
 import Togglable from './components/Togglable'
+import ErrorBoundary from './components/ErrorBoundary'
 
 import blogService from './services/blogs'
-import ErrorBoundary from './components/ErrorBoundary'
+import { useSetNotif } from './store'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
   const [user, setUser] = useState(null)
-  const [notif, setNotif] = useState(null)
 
   useEffect(() => {
     blogService.getAll().then((blogs) => {
@@ -31,13 +31,7 @@ const App = () => {
       blogService.setToken(user.token)
     }
   }, [])
-
-  const showNotif = (text, type) => {
-    setNotif({ text, type })
-    setTimeout(() => {
-      setNotif(null)
-    }, 5000)
-  }
+  const setNotif = useSetNotif()
 
   const handleLogout = () => {
     setUser(null)
@@ -92,7 +86,7 @@ const App = () => {
         const updatedBlogs = blogs.filter((blog) => blog.id !== id)
         setBlogs(updatedBlogs.toSorted((a, b) => b.likes - a.likes))
       } catch (err) {
-        showNotif(err.message, 'error')
+        setNotif(err.message, 'error')
       }
     }
   }
@@ -101,14 +95,14 @@ const App = () => {
     try {
       const savedBlog = await blogService.create(blogObject)
 
-      showNotif(
+      setNotif(
         `a new blog ${savedBlog.title} by ${savedBlog.author} added`,
         'success'
       )
 
       setBlogs(blogs.concat(savedBlog).toSorted((a, b) => b.likes - a.likes))
     } catch (err) {
-      showNotif(err.message, 'error')
+      setNotif(err.message, 'error')
     }
   }
 
@@ -125,7 +119,7 @@ const App = () => {
           </Toolbar>
         </AppBar>
 
-        <Notification notification={notif} />
+        <Notification />
         <ErrorBoundary>
           <Routes>
             <Route
@@ -151,7 +145,6 @@ const App = () => {
                 <LoginForm
                   user={user}
                   setUser={setUser}
-                  showNotif={showNotif}
                 />
               }
             />

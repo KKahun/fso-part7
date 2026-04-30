@@ -4,9 +4,12 @@ import blogService from '../services/blogs'
 import { useNavigate } from 'react-router-dom'
 import { TextField, Button } from '@mui/material'
 
-const LoginForm = ({ user, setUser, showNotif }) => {
+import { useSetNotif } from '../store'
+
+const LoginForm = ({ user, setUser }) => {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
+  const setNotif = useSetNotif()
 
   const navigate = useNavigate()
 
@@ -23,7 +26,7 @@ const LoginForm = ({ user, setUser, showNotif }) => {
       setPassword('')
       navigate('/')
     } catch {
-      showNotif('wrong username or password', 'error')
+      setNotif('wrong username or password', 'error')
     }
   }
 

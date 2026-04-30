@@ -14,7 +14,7 @@ const AddBlogForm = ({ createBlog }) => {
       title,
       author,
       url,
-      likes: 0
+      likes: 0,
     })
 
     setTitle('')

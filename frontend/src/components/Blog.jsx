@@ -6,7 +6,7 @@ const Blog = ({ blogs, remove, like, username }) => {
   const navigate = useNavigate()
 
   const id = useParams().id
-  const blog = blogs.find(b => b.id === id)
+  const blog = blogs.find((b) => b.id === id)
 
   const deleteBlog = async () => {
     await remove(id)
@@ -14,7 +14,13 @@ const Blog = ({ blogs, remove, like, username }) => {
   }
 
   const deleteButton = () => (
-    <Button variant="outlined" onClick={deleteBlog} sx={{ p: 0.5, color: 'red' }}>remove</Button>
+    <Button
+      variant="outlined"
+      onClick={deleteBlog}
+      sx={{ p: 0.5, color: 'red' }}
+    >
+      remove
+    </Button>
   )
 
   if (!blog) {
@@ -30,7 +36,11 @@ const Blog = ({ blogs, remove, like, username }) => {
       added by {blog.user.name}
       <br />
       {blog.likes} likes
-      {username && <Button variant="outlined" onClick={like(id)} sx={{ p: 0.5 }}>like</Button>}
+      {username && (
+        <Button variant="outlined" onClick={like(id)} sx={{ p: 0.5 }}>
+          like
+        </Button>
+      )}
       {username === blog.user.username && deleteButton()}
     </Paper>
   )

@@ -12,14 +12,14 @@ const app = express()
 
 const mongoUrl = config.MONGODB_URI
 logger.info('connecting to', config.MONGODB_URI)
-mongoose.connect(mongoUrl, { family: 4 })
+mongoose
+  .connect(mongoUrl, { family: 4 })
   .then(() => {
     logger.info('connected successfully')
   })
   .catch((error) => {
     logger.error('error connecting to MongoDB', error.message)
   })
-
 
 app.use(express.json())
 app.use(middleware.requestLogger)
@@ -44,6 +44,5 @@ if (process.env.NODE_ENV === 'production') {
 
 app.use(middleware.unknownEndpoint)
 app.use(middleware.errorHandler)
-
 
 module.exports = app

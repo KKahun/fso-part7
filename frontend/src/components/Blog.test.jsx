@@ -3,29 +3,28 @@ import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import Blog from './Blog'
 import { expect } from 'vitest'
 
-const blogs = [{
-  title: 'blog title',
-  author: 'blog author',
-  url: 'blog url',
-  likes: 5,
-  user: {
-    username: 'sneaky',
-    name: 'Matthew'
+const blogs = [
+  {
+    title: 'blog title',
+    author: 'blog author',
+    url: 'blog url',
+    likes: 5,
+    user: {
+      username: 'sneaky',
+      name: 'Matthew',
+    },
+    id: '123',
   },
-  id: '123'
-}]
+]
 
 test('renders correct content for unauthenticated users', () => {
   render(
     <MemoryRouter initialEntries={['/blogs/123']}>
       <Routes>
-        <Route path="/blogs/:id" element={
-          <Blog
-            blogs={blogs}
-            like={() => null}
-            remove={() => null}
-          />
-        } />
+        <Route
+          path="/blogs/:id"
+          element={<Blog blogs={blogs} like={() => null} remove={() => null} />}
+        />
       </Routes>
     </MemoryRouter>
   )
@@ -46,14 +45,17 @@ test('renders correct content for non-author users', () => {
   render(
     <MemoryRouter initialEntries={['/blogs/123']}>
       <Routes>
-        <Route path="/blogs/:id" element={
-          <Blog
-            blogs={blogs}
-            username='notsneaky'
-            like={() => null}
-            remove={() => null}
-          />
-        } />
+        <Route
+          path="/blogs/:id"
+          element={
+            <Blog
+              blogs={blogs}
+              username="notsneaky"
+              like={() => null}
+              remove={() => null}
+            />
+          }
+        />
       </Routes>
     </MemoryRouter>
   )
@@ -74,14 +76,17 @@ test('renders correct content for the author', () => {
   render(
     <MemoryRouter initialEntries={['/blogs/123']}>
       <Routes>
-        <Route path="/blogs/:id" element={
-          <Blog
-            blogs={blogs}
-            username="sneaky"
-            like={() => null}
-            remove={() => null}
-          />
-        } />
+        <Route
+          path="/blogs/:id"
+          element={
+            <Blog
+              blogs={blogs}
+              username="sneaky"
+              like={() => null}
+              remove={() => null}
+            />
+          }
+        />
       </Routes>
     </MemoryRouter>
   )

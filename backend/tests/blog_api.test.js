@@ -11,7 +11,7 @@ const User = require('../models/user')
 
 const api = supertest(app)
 
-let token;
+let token
 
 beforeEach(async () => {
   await Blog.deleteMany({})
@@ -22,11 +22,7 @@ beforeEach(async () => {
     username: user.username,
     id: user._id,
   }
-  token = jwt.sign(
-    userForToken, 
-    process.env.SECRET,
-    { expiresIn: 60*60 }
-  )
+  token = jwt.sign(userForToken, process.env.SECRET, { expiresIn: 60 * 60 })
 })
 
 test('blogs are returned as JSON', async () => {
@@ -43,7 +39,7 @@ test('request all blogs', async () => {
 
 test('has unique id field called id', async () => {
   const response = await api.get('/api/blogs')
-  const ids = response.body.map(blog => blog.id)
+  const ids = response.body.map((blog) => blog.id)
   assert.strictEqual(ids.length, helper.initialBlogs.length)
   assert.strictEqual(ids.length, [...new Set(ids)].length)
 })
@@ -53,7 +49,7 @@ test('addition of a new blog', async () => {
     title: 'Cool title',
     author: 'Big Bob',
     url: 'https://example.com',
-    likes: 0
+    likes: 0,
   }
 
   await api
@@ -62,7 +58,7 @@ test('addition of a new blog', async () => {
     .send(newBlog)
     .expect(201)
     .expect('Content-Type', /application\/json/)
-  
+
   const blogsAtEnd = await helper.blogsInDb()
   assert.strictEqual(blogsAtEnd.length, helper.initialBlogs.length + 1)
 })
@@ -72,7 +68,7 @@ test('default likes is 0', async () => {
   const newBlog = {
     title: 'Cool title',
     author: 'Big Bob',
-    url: 'https://example.com'
+    url: 'https://example.com',
   }
 
   await api
@@ -90,15 +86,23 @@ test('default likes is 0', async () => {
 test('fails if title or url are missing', async () => {
   const noTitle = {
     author: 'Big Bob',
-    url: 'https://example.com'
+    url: 'https://example.com',
   }
   const noURL = {
     title: 'Cool title',
-    author: 'Big Bob'
+    author: 'Big Bob',
   }
 
-  await api.post('/api/blogs').set('Authorization', `Bearer ${token}`).send(noTitle).expect(400)
-  await api.post('/api/blogs').set('Authorization', `Bearer ${token}`).send(noURL).expect(400)
+  await api
+    .post('/api/blogs')
+    .set('Authorization', `Bearer ${token}`)
+    .send(noTitle)
+    .expect(400)
+  await api
+    .post('/api/blogs')
+    .set('Authorization', `Bearer ${token}`)
+    .send(noURL)
+    .expect(400)
 
   const blogsAtEnd = await helper.blogsInDb()
 
@@ -110,7 +114,7 @@ test('delete a blog', async () => {
     title: 'Cool title',
     author: 'Big Bob',
     url: 'https://example.com',
-    likes: 0
+    likes: 0,
   }
 
   const response = await api
@@ -119,10 +123,13 @@ test('delete a blog', async () => {
     .send(newBlog)
     .expect(201)
     .expect('Content-Type', /application\/json/)
-  
+
   const blogsAtStart = await helper.blogsInDb()
 
-  await api.delete(`/api/blogs/${response.body.id}`).set('Authorization', `Bearer ${token}`).expect(204)
+  await api
+    .delete(`/api/blogs/${response.body.id}`)
+    .set('Authorization', `Bearer ${token}`)
+    .expect(204)
 
   const blogsAtEnd = await helper.blogsInDb()
 
@@ -134,7 +141,7 @@ test('modify a blog', async () => {
   const blogToModify = blogsAtStart[0]
 
   const newLikes = {
-    likes: 8
+    likes: 8,
   }
 
   await api.put(`/api/blogs/${blogToModify.id}`).send(newLikes).expect(200)
@@ -150,12 +157,12 @@ describe('when there are initially some users in db', () => {
   beforeEach(async () => {
     await User.deleteMany({})
 
-    const hashPromises = helper.initialUsers.map(async user => {
+    const hashPromises = helper.initialUsers.map(async (user) => {
       hash = await bcrypt.hash(user.password, 10)
       return {
         username: user.username,
         name: user.name,
-        passwordHash: hash
+        passwordHash: hash,
       }
     })
 
@@ -182,7 +189,7 @@ describe('when there are initially some users in db', () => {
     const usersAtEnd = await helper.usersInDb()
     assert.strictEqual(usersAtEnd.length, usersAtStart.length + 1)
 
-    const usernames = usersAtEnd.map(u => u.username)
+    const usernames = usersAtEnd.map((u) => u.username)
     assert(usernames.includes(newUser.username))
   })
 
@@ -230,7 +237,9 @@ describe('when there are initially some users in db', () => {
     console.log(result.body.error)
     console.log('###')
     const usersAtEnd = await helper.usersInDb()
-    assert(result.body.error.includes('shorter than the minimum allowed length'))
+    assert(
+      result.body.error.includes('shorter than the minimum allowed length')
+    )
 
     assert.strictEqual(usersAtEnd.length, usersAtStart.length)
   })
@@ -252,7 +261,9 @@ describe('when there are initially some users in db', () => {
 
     const usersAtEnd = await helper.usersInDb()
 
-    assert(result.body.error.includes('password must be at least 3 characters long'))
+    assert(
+      result.body.error.includes('password must be at least 3 characters long')
+    )
     assert.strictEqual(usersAtEnd.length, usersAtStart.length)
   })
 })

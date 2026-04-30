@@ -16,9 +16,7 @@ const LoginForm = ({ user, setUser, showNotif }) => {
     try {
       const user = await loginService.login({ username, password })
 
-      window.localStorage.setItem(
-        'loggedBlogAppUser', JSON.stringify(user)
-      )
+      window.localStorage.setItem('loggedBlogAppUser', JSON.stringify(user))
       blogService.setToken(user.token)
       setUser(user)
       setUsername('')
@@ -30,9 +28,7 @@ const LoginForm = ({ user, setUser, showNotif }) => {
   }
 
   if (user) {
-    return (
-      <h2>already logged in</h2>
-    )
+    return <h2>already logged in</h2>
   }
   return (
     <div>

@@ -10,10 +10,7 @@ const Notification = () => {
   }
 
   return (
-    <Alert
-      style={{ marginTop: 10, marginBottom: 10 }}
-      severity={notif.type}
-    >
+    <Alert style={{ marginTop: 10, marginBottom: 10 }} severity={notif.type}>
       {notif.text}
     </Alert>
   )

@@ -9,6 +9,7 @@ import LoginForm from './components/LoginForm'
 import Notification from './components/Notification'
 import Togglable from './components/Togglable'
 import ErrorBoundary from './components/ErrorBoundary'
+import UsersList from './components/UsersList'
 
 import blogService from './services/blogs'
 import { getUser, removeUser } from './services/persistentUser'
@@ -21,7 +22,9 @@ const App = () => {
 
   const { initialize } = useBlogActions()
 
-  useEffect(() => {initialize()}, [initialize])
+  useEffect(() => {
+    initialize()
+  }, [initialize])
 
   useEffect(() => {
     const loggedUserJSON = getUser()
@@ -73,6 +76,9 @@ const App = () => {
             <Button color="inherit" component={Link} to="/" sx={style}>
               blogs
             </Button>
+            <Button color="inherit" component={Link} to="/users" sx={style}>
+              users
+            </Button>
             {newBlog()}
             {logInOut()}
           </Toolbar>
@@ -82,27 +88,18 @@ const App = () => {
         <ErrorBoundary>
           <Routes>
             <Route
-              path="/blogs/:id"
-              element={
-                <Blog username={user && user.username} />
-              }
-            />
-            <Route
               path="/"
               element={
                 <BlogList blogs={blogs} setBlogs={setBlogs} user={user} />
               }
             />
             <Route
-              path="/login"
-              element={
-                <LoginForm />
-              }
+              path="/blogs/:id"
+              element={<Blog username={user && user.username} />}
             />
-            <Route
-              path="/create"
-              element={<AddBlogForm />}
-            />
+            <Route path="/users" element={<UsersList />} />
+            <Route path="/login" element={<LoginForm />} />
+            <Route path="/create" element={<AddBlogForm />} />
             <Route path="*" element={<h2>404 not found</h2>} />
           </Routes>
         </ErrorBoundary>

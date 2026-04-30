@@ -23,7 +23,7 @@ const LoginForm = () => {
     try {
       const user = await loginService.login({
         username: username.value,
-        password: password.value
+        password: password.value,
       })
 
       saveUser(user)

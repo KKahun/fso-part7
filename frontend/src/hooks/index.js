@@ -10,6 +10,6 @@ export const useField = (label) => {
   return {
     label,
     value,
-    onChange
+    onChange,
   }
 }

@@ -8,15 +8,10 @@ import {
   TableRow,
   Paper,
 } from '@mui/material'
-import { useUsers, useInitializeUsers } from '../store'
-import { useEffect } from 'react'
+import { useUsers } from '../store'
 
 const UsersList = () => {
   const users = useUsers()
-  const initializeUsers = useInitializeUsers()
-  useEffect(() => {
-    initializeUsers()
-  }, [initializeUsers])
   if (!users) {
     return <h2>loading...</h2>
   }

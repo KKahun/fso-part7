@@ -9,11 +9,17 @@ import LoginForm from './components/LoginForm'
 import Notification from './components/Notification'
 import Togglable from './components/Togglable'
 import ErrorBoundary from './components/ErrorBoundary'
+import User from './components/User'
 import UsersList from './components/UsersList'
 
 import blogService from './services/blogs'
 import { getUser, removeUser } from './services/persistentUser'
-import { useBlogActions, useUser, useSetUser } from './store'
+import {
+  useBlogActions,
+  useUser,
+  useSetUser,
+  useInitializeUsers,
+} from './store'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
@@ -21,10 +27,12 @@ const App = () => {
   const setUser = useSetUser()
 
   const { initialize } = useBlogActions()
+  const initializeUsers = useInitializeUsers()
 
   useEffect(() => {
     initialize()
-  }, [initialize])
+    initializeUsers()
+  }, [initialize, initializeUsers])
 
   useEffect(() => {
     const loggedUserJSON = getUser()
@@ -98,6 +106,7 @@ const App = () => {
               element={<Blog username={user && user.username} />}
             />
             <Route path="/users" element={<UsersList />} />
+            <Route path="/users/:id" element={<User />} />
             <Route path="/login" element={<LoginForm />} />
             <Route path="/create" element={<AddBlogForm />} />
             <Route path="*" element={<h2>404 not found</h2>} />

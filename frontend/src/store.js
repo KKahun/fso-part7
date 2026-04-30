@@ -56,6 +56,15 @@ const useBlogStore = create((set, get) => ({
       set((state) => ({ blogs: state.blogs.filter((b) => b.id !== id) }))
       useNotificationStore.getState().setNotif('Removed.', 'success')
     },
+    comment: async (id, comment) => {
+      const updatedBlog = await blogService.addComment(id, comment)
+      set((state) => ({
+        blogs: state.blogs.map((blog) => (blog.id === id ? updatedBlog : blog)),
+      }))
+      useNotificationStore
+        .getState()
+        .setNotif(`Comment '${comment}' added`, 'success')
+    },
   },
 }))
 

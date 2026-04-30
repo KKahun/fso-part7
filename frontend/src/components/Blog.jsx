@@ -2,6 +2,7 @@ import { useParams } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom'
 import { Paper, Button } from '@mui/material'
 import { useBlogs, useBlogActions } from '../store'
+import CommentForm from './CommentForm'
 
 const Blog = ({ username }) => {
   const navigate = useNavigate()
@@ -39,6 +40,7 @@ const Blog = ({ username }) => {
       added by {blog.user.name}
       <br />
       {blog.likes} likes
+      <br />
       {username && (
         <Button variant="outlined" onClick={() => like(id)} sx={{ p: 0.5 }}>
           like
@@ -46,8 +48,11 @@ const Blog = ({ username }) => {
       )}
       {username === blog.user.username && deleteButton()}
       <h3>comments</h3>
+      <CommentForm id={id} />
       <ul>
-        {blog.comments.map(comment => <li key={comment}>{comment}</li>)}
+        {blog.comments.map((comment) => (
+          <li key={comment}>{comment}</li>
+        ))}
       </ul>
     </Paper>
   )

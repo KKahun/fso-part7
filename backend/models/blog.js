@@ -11,8 +11,8 @@ const blogSchema = mongoose.Schema({
   },
   comments: {
     type: [String],
-    default: []
-  }
+    default: [],
+  },
 })
 
 blogSchema.set('toJSON', {

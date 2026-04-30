@@ -13,6 +13,7 @@ import Notification from './components/Notification'
 import Togglable from './components/Togglable'
 
 import blogService from './services/blogs'
+import ErrorBoundary from './components/ErrorBoundary'
 
 
 const App = () => {
@@ -118,34 +119,36 @@ const App = () => {
         </AppBar>
 
         <Notification notification={notif} />
-
-        <Routes>
-          <Route path="/blogs/:id" element={
-            <Blog
-              blogs={blogs}
-              remove={deleteBlog}
-              like={likeBlog}
-              username={user && user.username}
-            />
-          } />
-          <Route path="/" element={
-            <BlogList
-              blogs={blogs}
-              setBlogs={setBlogs}
-              user={user}
-            />
-          } />
-          <Route path="/login" element={
-            <LoginForm
-              user={user}
-              setUser={setUser}
-              showNotif={showNotif}
-            />
-          } />
-          <Route path="/create" element={
-            <AddBlogForm createBlog={handleAddBlog} />
-          } />
-        </Routes>
+        <ErrorBoundary>
+          <Routes>
+            <Route path="/blogs/:id" element={
+              <Blog
+                blogs={blogs}
+                remove={deleteBlog}
+                like={likeBlog}
+                username={user && user.username}
+              />
+            } />
+            <Route path="/" element={
+              <BlogList
+                blogs={blogs}
+                setBlogs={setBlogs}
+                user={user}
+              />
+            } />
+            <Route path="/login" element={
+              <LoginForm
+                user={user}
+                setUser={setUser}
+                showNotif={showNotif}
+              />
+            } />
+            <Route path="/create" element={
+              <AddBlogForm createBlog={handleAddBlog} />
+            } />
+            <Route path="*" element={<h2>404 not found</h2>} />
+          </Routes>
+        </ErrorBoundary>
       </Container>
     </Router>
   )

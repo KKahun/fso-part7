@@ -18,7 +18,7 @@ const Blog = ({ blogs, remove, like, username }) => {
   )
 
   if (!blog) {
-    return null
+    return <h2>404 not found. invalid blog id</h2>
   }
   return (
     <Paper elevation={3} sx={{ p: 2 }}>

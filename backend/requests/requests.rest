@@ -1,0 +1,49 @@
+GET http://localhost:3003/api/blogs
+
+###
+POST http://localhost:3003/api/blogs
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6Im1hdHQiLCJpZCI6IjY5ZTdkN2YxZmFiY2EyZGI1NWFiYTBmNyIsImlhdCI6MTc3NzQyMDgwNiwiZXhwIjoxNzc3NDI0NDA2fQ.x0ALLyPtonOn3-Kgq9X9Zi6YSXOIN0oEIeXh1b8M4Gs
+
+{
+  "title": "a blog",
+  "author": "test123",
+  "url": "bogusurl",
+  "likes": 10
+}
+
+###
+POST http://localhost:3003/api/blogs
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6Im1hdHQiLCJpZCI6IjY5ZTdkN2YxZmFiY2EyZGI1NWFiYTBmNyIsImlhdCI6MTc3NzQyMDgwNiwiZXhwIjoxNzc3NDI0NDA2fQ.x0ALLyPtonOn3-Kgq9X9Zi6YSXOIN0oEIeXh1b8M4Gs
+
+{
+  "title": "another blog",
+  "author": "test123",
+  "url": "bogusurl",
+  "likes": 10
+}
+
+###
+POST http://localhost:3003/api/blogs
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6Im1hdHQiLCJpZCI6IjY5ZTdkN2YxZmFiY2EyZGI1NWFiYTBmNyIsImlhdCI6MTc3NzQyMDgwNiwiZXhwIjoxNzc3NDI0NDA2fQ.x0ALLyPtonOn3-Kgq9X9Zi6YSXOIN0oEIeXh1b8M4Gs
+
+{
+  "title": "yet another blog",
+  "author": "test123",
+  "url": "bogusurl",
+  "likes": 10
+}
+
+###
+PUT http://localhost:3003/api/blogs/69ed35b65117aed69cc8c61d
+Content-Type: application/json
+
+{
+  "likes": 11
+}
+
+###
+DELETE http://localhost:3003/api/blogs/69ec4077b574b6b7afb35b14
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6Im1hdHQyIiwiaWQiOiI2OWVjNDA0NmI1NzRiNmI3YWZiMzViMTIiLCJpYXQiOjE3NzcwOTA3MDUsImV4cCI6MTc3NzA5NDMwNX0.mwu2qskYgxT6wflwKQqA9EIxijynkIlwfiRZskz6Xhc

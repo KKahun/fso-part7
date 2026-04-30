@@ -1,0 +1,39 @@
+import { useParams } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import { Paper, Button } from '@mui/material'
+
+const Blog = ({ blogs, remove, like, username }) => {
+  const navigate = useNavigate()
+
+  const id = useParams().id
+  const blog = blogs.find(b => b.id === id)
+
+  const deleteBlog = async () => {
+    await remove(id)
+    navigate('/')
+  }
+
+  const deleteButton = () => (
+    <Button variant="outlined" onClick={deleteBlog} sx={{ p: 0.5, color: 'red' }}>remove</Button>
+  )
+
+  if (!blog) {
+    return null
+  }
+  return (
+    <Paper elevation={3} sx={{ p: 2 }}>
+      <h2>{blog.title}</h2>
+      by {blog.author}
+      <br />
+      <a href={blog.url}>{blog.url}</a>
+      <br />
+      added by {blog.user.name}
+      <br />
+      {blog.likes} likes
+      {username && <Button variant="outlined" onClick={like(id)} sx={{ p: 0.5 }}>like</Button>}
+      {username === blog.user.username && deleteButton()}
+    </Paper>
+  )
+}
+
+export default Blog

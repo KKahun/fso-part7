@@ -1,0 +1,21 @@
+POST http://localhost:3003/api/users
+Content-Type: application/json
+
+{
+  "username": "matt",
+  "name": "Matthew",
+  "password": "admin"
+}
+
+###
+POST http://localhost:3003/api/users
+Content-Type: application/json
+
+{
+  "username": "matt2",
+  "name": "Matthew",
+  "password": "admin"
+}
+
+###
+GET http://localhost:3003/api/users
